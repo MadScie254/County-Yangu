@@ -97,6 +97,8 @@
     "textSize": "Ukubwa wa maandishi",
     "simpleMode": "Hali rahisi",
     "simpleModeHint": "Bila michoro inayosogea, kurasa nyepesi. Nzuri kwa simu za polepole na mtandao hafifu.",
+    "glass": "Mwonekano wa kioo",
+    "glassHint": "Paneli za kioo juu ya mandhari ya macheo. Zima kwa kurasa za kawaida.",
     "reset": "Weka upya"
   },
   "home": {

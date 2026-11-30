@@ -204,14 +204,16 @@
   [hidden] { display: none !important; }
 }
 
+/* Frosted panel. Declared with @utility so variants like md:glass work. The glass look sets --glass-bg and --glass-blur. */
+@utility glass {
+  background: var(--glass-bg, color-mix(in srgb, var(--surface) 82%, transparent));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 14px)) saturate(1.3);
+  backdrop-filter: blur(var(--glass-blur, 14px)) saturate(1.3);
+}
+
 @layer utilities {
   .font-data { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .tap { min-height: 2.75rem; min-width: 2.75rem; } /* 44px touch target */
-  .glass {
-    background: color-mix(in srgb, var(--surface) 82%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2);
-    backdrop-filter: blur(14px) saturate(1.2);
-  }
   .paper-grain {
     background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 0);
     background-size: 22px 22px;
@@ -281,3 +283,80 @@
   box-shadow: 0 0 0 0 rgb(31 95 166 / .5); animation: you-pulse 2s infinite;
 }
 @keyframes you-pulse { 70% { box-shadow: 0 0 0 16px rgb(31 95 166 / 0); } 100% { box-shadow: 0 0 0 0 rgb(31 95 166 / 0); } }
+
+/* ------------------------------------------------------------------------------------------
+   Glass look: frosted panels over a sunrise mesh, in the resident app only. On by default; Display settings turns
+   it off, and high contrast and simple mode always win. Panels stay at least 62 to 72% opaque and are blurred, so the
+   text pairs above keep their AA contrast against what shows through.
+   ------------------------------------------------------------------------------------------ */
+:root[data-app="resident"][data-look="glass"]:not([data-contrast="high"]) {
+  --surface: rgb(255 255 255 / 0.72);
+  --surface-2: rgb(255 255 255 / 0.56);
+  --bg-2: rgb(255 255 255 / 0.5);
+  --line: rgb(16 28 46 / 0.1);
+  --glass-edge: rgb(255 255 255 / 0.75);
+  --glass-shadow: 0 12px 32px -14px rgb(16 28 46 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --glass-lift: 0 22px 44px -16px rgb(16 28 46 / 0.32), inset 0 1px 0 rgb(255 255 255 / 0.8);
+  --glass-bg: rgb(255 255 255 / 0.8);
+  --glass-blur: 22px;
+  --aurora:
+    radial-gradient(ellipse 85% 55% at 0% 0%, rgb(242 161 0 / 0.42), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 100% 12%, rgb(18 112 79 / 0.3), transparent 70%),
+    radial-gradient(ellipse 80% 55% at 25% 100%, rgb(31 95 166 / 0.28), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 100% 100%, rgb(95 58 151 / 0.2), transparent 70%),
+    linear-gradient(180deg, #f9f0df 0%, #f2ece5 55%, #e8eef6 100%);
+  --aurora-base: #f4eee4;
+}
+:root[data-app="resident"][data-look="glass"][data-theme="dark"]:not([data-contrast="high"]) {
+  --surface: rgb(38 36 33 / 0.62);
+  --surface-2: rgb(52 49 45 / 0.5);
+  --bg-2: rgb(255 255 255 / 0.07);
+  --line: rgb(255 255 255 / 0.1);
+  --glass-edge: rgb(255 255 255 / 0.13);
+  --glass-shadow: 0 16px 40px -18px rgb(0 0 0 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --glass-lift: 0 26px 52px -18px rgb(0 0 0 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  --glass-bg: rgb(30 28 26 / 0.78);
+  --glass-blur: 22px;
+  --aurora:
+    radial-gradient(ellipse 85% 55% at 0% 0%, rgb(245 178 30 / 0.3), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 100% 12%, rgb(25 158 112 / 0.24), transparent 70%),
+    radial-gradient(ellipse 80% 55% at 25% 100%, rgb(57 135 229 / 0.24), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 100% 100%, rgb(213 81 129 / 0.16), transparent 70%),
+    linear-gradient(180deg, #1b1611 0%, #141312 55%, #0f141b 100%);
+  --aurora-base: #151311;
+}
+:root[data-app="resident"][data-look="glass"]:not([data-contrast="high"]) { background: var(--aurora-base); }
+:root[data-app="resident"][data-look="glass"]:not([data-contrast="high"]) body { background: transparent; }
+:root[data-app="resident"][data-look="glass"]:not([data-contrast="high"]) body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--aurora);
+}
+:root[data-app="resident"][data-look="glass"]:not([data-contrast="high"]) :is(.glass-card, .shadow-pop) {
+  background-color: var(--surface);
+  border-color: var(--glass-edge);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+}
+:root[data-app="resident"][data-look="glass"]:not([data-contrast="high"]) .glass-card {
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease;
+}
+/* cards that are links lift when pointed at, like a pane catching the light */
+:root[data-app="resident"][data-look="glass"]:not([data-contrast="high"]) :is(a.glass-card, a > .glass-card, button > .glass-card):where(:hover, :focus-visible),
+:root[data-app="resident"][data-look="glass"]:not([data-contrast="high"]) a:where(:hover, :focus-visible) > .glass-card {
+  transform: translateY(-4px);
+  box-shadow: var(--glass-lift);
+}
+
+/* On phones the home hero sits straight on the background, so give it its own pane. */
+@media (width < 48rem) {
+  :root[data-app="resident"][data-look="glass"]:not([data-contrast="high"]) .hero-panel {
+    margin-top: 0.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--glass-edge);
+    border-radius: 1.75rem;
+    background: var(--glass-bg);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  }
+}

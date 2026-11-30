@@ -9,6 +9,7 @@ type PrefsState = {
   theme: ThemePref;
   highContrast: boolean;
   simpleMode: boolean;
+  glass: boolean; // frosted glass look in the resident app (off under high contrast and simple mode)
   textScale: number; // 0.9 to 1.4
   wardId: string | null; // the resident's ward, remembered on this device only
   votedCycles: string[]; // voting rounds already voted in on this device (the server enforces one vote per phone)
@@ -16,6 +17,7 @@ type PrefsState = {
   setTheme: (t: ThemePref) => void;
   setHighContrast: (v: boolean) => void;
   setSimpleMode: (v: boolean) => void;
+  setGlass: (v: boolean) => void;
   setTextScale: (n: number) => void;
   setWardId: (id: string | null) => void;
   markVoted: (cycleId: string) => void;
@@ -35,6 +37,7 @@ export const usePrefs = create<PrefsState>()(
       theme: 'system',
       highContrast: false,
       simpleMode: false,
+      glass: true,
       textScale: 1,
       wardId: null,
       votedCycles: [],
@@ -42,6 +45,7 @@ export const usePrefs = create<PrefsState>()(
       setTheme: (theme) => set({ theme }),
       setHighContrast: (highContrast) => set({ highContrast }),
       setSimpleMode: (simpleMode) => set({ simpleMode }),
+      setGlass: (glass) => set({ glass }),
       setTextScale: (textScale) => set({ textScale: Math.min(1.4, Math.max(0.9, textScale)) }),
       setWardId: (wardId) => set({ wardId }),
       markVoted: (cycleId) => set((s) => ({ votedCycles: s.votedCycles.includes(cycleId) ? s.votedCycles : [...s.votedCycles, cycleId] })),
@@ -61,7 +65,7 @@ export const usePrefs = create<PrefsState>()(
 );
 
 /** Reflect preferences onto <html> so CSS tokens and screen readers pick them up. */
-export function applyPrefsToDocument(p: Pick<PrefsState, 'locale' | 'theme' | 'highContrast' | 'simpleMode' | 'textScale'>) {
+export function applyPrefsToDocument(p: Pick<PrefsState, 'locale' | 'theme' | 'highContrast' | 'simpleMode' | 'textScale'> & { glass?: boolean }) {
   const root = document.documentElement;
   root.lang = p.locale;
   const dark = p.theme === 'dark' || (p.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -69,6 +73,7 @@ export function applyPrefsToDocument(p: Pick<PrefsState, 'locale' | 'theme' | 'h
   if (p.highContrast) root.dataset.contrast = 'high';
   else delete root.dataset.contrast;
   root.dataset.simple = String(p.simpleMode);
+  root.dataset.look = p.glass === false ? 'classic' : 'glass';
   root.style.setProperty('--text-scale', String(p.textScale));
 }
 

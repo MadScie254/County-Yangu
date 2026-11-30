@@ -83,7 +83,7 @@ export default function Home() {
       {/* ---------- Hero: the county as a real map ---------- */}
       <section aria-labelledby="hero-title" className="relative md:h-[min(88dvh,900px)] md:min-h-[640px]">
         <div className="relative z-10 px-4 pb-4 pt-6 sm:px-6 md:pointer-events-none md:absolute md:inset-y-0 md:left-0 md:w-[30rem] md:px-8 md:pb-8 md:pt-10">
-          <div className="md:pointer-events-auto md:glass md:rounded-[2rem] md:border md:border-line/70 md:p-7 md:shadow-pop">
+          <div className="hero-panel md:pointer-events-auto md:glass md:rounded-[2rem] md:border md:border-line/70 md:p-7 md:shadow-pop">
             <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-ink">
               <Radio className="size-3.5 text-brand-strong" aria-hidden /> {t('home.eyebrow', { county: county.name, wards: wards.length })}
             </p>

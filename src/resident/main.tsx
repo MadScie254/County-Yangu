@@ -5,6 +5,7 @@ import { bindPrefsToDocument } from '@/shared/state/prefs';
 import { Providers } from './Providers';
 import { App } from './App';
 
+document.documentElement.dataset.app = 'resident'; // the glass look applies to the resident app only
 bindPrefsToDocument();
 
 createRoot(document.getElementById('root')!).render(

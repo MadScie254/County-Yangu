@@ -97,6 +97,8 @@
     "textSize": "Text size",
     "simpleMode": "Simple mode",
     "simpleModeHint": "No animation, lighter pages. Good for slow phones and weak signal.",
+    "glass": "Glass look",
+    "glassHint": "Frosted panels over a sunrise background. Turn off for plain pages.",
     "reset": "Reset"
   },
   "home": {

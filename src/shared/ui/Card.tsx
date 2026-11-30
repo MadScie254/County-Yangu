@@ -2,7 +2,7 @@ import type { HTMLAttributes } from 'react';
 import { cn } from '@/shared/lib/utils';
 
 export function Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('rounded-[var(--radius-card)] border border-line bg-surface shadow-card', className)} {...rest} />;
+  return <div className={cn('glass-card rounded-[var(--radius-card)] border border-line bg-surface shadow-card', className)} {...rest} />;
 }
 
 export function Skeleton({ className }: { className?: string }) {

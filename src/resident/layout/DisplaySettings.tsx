@@ -56,6 +56,7 @@ export function DisplaySettings({ open, onClose }: { open: boolean; onClose: () 
         </div>
         <Toggle checked={p.highContrast} onChange={p.setHighContrast} label={t('a11y.contrast')} />
         <Toggle checked={p.simpleMode} onChange={p.setSimpleMode} label={t('a11y.simpleMode')} hint={t('a11y.simpleModeHint')} />
+        <Toggle checked={p.glass} onChange={p.setGlass} label={t('a11y.glass')} hint={t('a11y.glassHint')} />
       </div>
       <Button
         variant="ghost"
@@ -65,6 +66,7 @@ export function DisplaySettings({ open, onClose }: { open: boolean; onClose: () 
           p.setTheme('system');
           p.setHighContrast(false);
           p.setSimpleMode(false);
+          p.setGlass(true);
           p.setTextScale(1);
         }}
       >
