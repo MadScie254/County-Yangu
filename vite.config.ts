@@ -26,6 +26,8 @@ export default defineConfig({
   appType: 'mpa',
   // maplibre-gl v6 spawns its worker from a sibling module URL, which breaks if the dev optimiser inlines it.
   optimizeDeps: { exclude: ['maplibre-gl'] },
+  // the maplibre worker is an ES module (it imports a shared chunk) and maplibre starts it as a module worker
+  worker: { format: 'es' },
   plugins: [react(), tailwindcss(), spaFallback()],
   resolve: { alias: { '@': resolve(import.meta.dirname, 'src') } },
   build: {

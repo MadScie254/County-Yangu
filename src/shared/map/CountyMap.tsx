@@ -1,4 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+// The production build moves maplibre into a hashed chunk, so its default worker address (a file next to its own
+// script) does not exist and the ward shapes never load. Vite bundles the worker and gives its real address instead.
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import type { Map as MLMap, Marker as MLMarker, StyleSpecification, GeoJSONSource, LngLatBoundsLike, MapGeoJSONFeature } from 'maplibre-gl';
 import type { FeatureCollection, Point } from 'geojson';
 import { county, subCountyById, wardById } from '@/shared/config/county';
@@ -125,6 +128,7 @@ export const CountyMap = forwardRef<CountyMapHandle, CountyMapProps>(function Co
         const [lib] = await Promise.all([import('maplibre-gl'), import('maplibre-gl/dist/maplibre-gl.css')]);
         if (cancelled || !container.current) return;
         libRef.current = lib;
+        lib.setWorkerUrl(maplibreWorkerUrl);
         map = new lib.Map({
           container: container.current,
           style: baseStyle(dark, labels.attribution),
